@@ -1,4 +1,4 @@
-name: Deploy RickshawRoute PWA to GitHub Pages
+name: Deploy TotoRoute to GitHub Pages
 
 on:
   push:
@@ -27,11 +27,14 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install frontend dependencies
+      - name: Clean obsolete configs & install dependencies
         working-directory: frontend
-        run: npm install
+        run: |
+          # Remove leftover Tailwind/PostCSS configs that break Vite when Tailwind is not in package.json
+          rm -f postcss.config.js tailwind.config.js
+          npm install
 
-      - name: Build production PWA
+      - name: Build production app
         working-directory: frontend
         env:
           VITE_GAS_API_URL: ${{ vars.VITE_GAS_API_URL }}
