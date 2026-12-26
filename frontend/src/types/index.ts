@@ -197,6 +197,15 @@ export interface BookingRecord {
   updated_at: string;
 }
 
+export interface MatchedDriverPreview {
+  driver_id: string;
+  full_name: string;
+  toto_reg_no: string;
+  seating_capacity: number;
+  rating_avg: number;
+  photo_url?: string;
+}
+
 export interface AssignedDriverSummary {
   driver_id: string;
   full_name: string;
@@ -205,6 +214,7 @@ export interface AssignedDriverSummary {
   toto_reg_no: string;
   seating_capacity: number;
   rating_avg: number;
+  photo_url?: string;
   whatsapp_link: string;
 }
 
@@ -240,6 +250,8 @@ export interface AvailableTotoOption {
   indicative_fare_inr: number;
   is_fare_confirmed: boolean;
   estimated_pickup_window: string;
+  pickup_proximity_label: string;
+  request_status_label: string;
 }
 
 export interface PublicBootstrapData {
