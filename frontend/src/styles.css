@@ -87,7 +87,7 @@ button:disabled {
 
 .brand small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.4px;
   color: #859189;
   margin-top: 2px;
@@ -243,7 +243,7 @@ button:disabled {
 }
 
 .side-label {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.4px;
   font-weight: 700;
   color: #a1aaa4;
@@ -376,7 +376,7 @@ button:disabled {
 }
 
 .eyebrow {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.45px;
   font-weight: 700;
   color: #87958b;
@@ -430,7 +430,7 @@ button:disabled {
   gap: 5px;
   padding: 5px 8px;
   border-radius: 20px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -513,7 +513,7 @@ button:disabled {
 }
 
 .welcome-chip small {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
 }
@@ -566,7 +566,7 @@ button:disabled {
 
 .field-label {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1px;
   font-weight: 700;
   color: #89948c;
@@ -668,7 +668,7 @@ button:disabled {
   align-items: center;
   gap: 6px;
   color: #8b978e;
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 13px;
 }
 
@@ -787,7 +787,7 @@ button:disabled {
   background: #fff;
   border-radius: 6px;
   padding: 5px 7px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   box-shadow: 0 2px 8px #465c4c22;
 }
@@ -821,7 +821,7 @@ button:disabled {
 }
 
 .map-caption span {
-  font-size: 9px;
+  font-size: 12px;
   color: #859188;
   margin-top: 4px;
 }
@@ -917,13 +917,13 @@ button:disabled {
 }
 
 .destination-info span {
-  font-size: 9px;
+  font-size: 12px;
   color: #87928a;
   margin-top: 4px;
 }
 
 .destination-info small {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--forest);
   font-weight: 700;
   margin-top: 8px;
@@ -992,7 +992,7 @@ button:disabled {
 }
 
 .recent-main span {
-  font-size: 9px;
+  font-size: 12px;
   color: #929d95;
   margin-top: 4px;
 }
@@ -1005,7 +1005,7 @@ button:disabled {
 
 .recent-price small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   color: #8b968e;
   font-weight: 400;
   margin-top: 4px;
@@ -1054,7 +1054,7 @@ button:disabled {
   align-items: center;
   gap: 5px;
   color: var(--forest);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1129,13 +1129,13 @@ td b {
 td small {
   display: block;
   color: #9aa39d;
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 4px;
 }
 
 .journey-cell span {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .journey-cell span + span {
@@ -1338,7 +1338,7 @@ td small {
 }
 
 .setting-row span {
-  font-size: 9px;
+  font-size: 12px;
   color: #89948c;
   margin-top: 4px;
 }
@@ -1455,7 +1455,7 @@ td small {
 }
 
 .stat-copy span {
-  font-size: 9px;
+  font-size: 12px;
   color: #859188;
 }
 
@@ -1497,7 +1497,7 @@ td small {
 }
 
 .request-top > span {
-  font-size: 9px;
+  font-size: 12px;
   color: #9aa49d;
 }
 
@@ -1556,7 +1556,7 @@ td small {
 }
 
 .request-bottom > div:first-child span {
-  font-size: 9px;
+  font-size: 12px;
   color: #8b968e;
 }
 
@@ -1597,7 +1597,7 @@ td small {
 }
 
 .accepted-card span {
-  font-size: 9px;
+  font-size: 12px;
   color: #87928a;
   margin-top: 3px;
 }
@@ -1614,7 +1614,7 @@ td small {
 }
 
 .performance-number span {
-  font-size: 9px;
+  font-size: 12px;
   color: #87928a;
 }
 
@@ -1660,7 +1660,7 @@ td small {
 }
 
 .tip-card p {
-  font-size: 9px;
+  font-size: 12px;
   color: #927d5b;
   line-height: 1.5;
   margin: 4px 0 0;
@@ -1715,7 +1715,7 @@ td small {
 }
 
 .bar-column small {
-  font-size: 9px;
+  font-size: 12px;
   color: #8d9991;
 }
 
@@ -1748,7 +1748,7 @@ td small {
 }
 
 .payout-row span {
-  font-size: 9px;
+  font-size: 12px;
   color: #8b968e;
   margin-top: 4px;
 }
@@ -1850,7 +1850,7 @@ td small {
 .health-item > div:first-child {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 12px;
   color: #7c8981;
 }
 
@@ -2072,7 +2072,7 @@ td small {
 }
 
 .driver-distance {
-  font-size: 9px;
+  font-size: 12px;
   color: #278552 !important;
 }
 
@@ -2173,7 +2173,7 @@ td small {
 }
 
 .partner-card > span {
-  font-size: 9px;
+  font-size: 12px;
   color: #89948c;
 }
 
@@ -2213,7 +2213,7 @@ td small {
 }
 
 .fare-row > div > span {
-  font-size: 9px;
+  font-size: 12px;
   color: #89948c;
   margin-top: 4px;
 }
@@ -2278,7 +2278,7 @@ td small {
 }
 
 .notice span {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.5;
   margin-top: 4px;
   color: #917f5e;
@@ -2334,7 +2334,7 @@ td small {
 }
 
 .insight p {
-  font-size: 9px;
+  font-size: 12px;
   color: #929d95;
   margin: 0;
   line-height: 1.5;
@@ -2367,7 +2367,7 @@ td small {
 }
 
 .toggle-row span {
-  font-size: 9px;
+  font-size: 12px;
   color: #89948c;
   margin-top: 4px;
 }
@@ -2621,7 +2621,7 @@ td small {
   .topbar { padding: 0 12px; }
   .brand-mark { width: 37px; height: 37px; }
   .brand b { font-size: 17px; }
-  .brand small { font-size: 8px; }
+  .brand small { font-size: 12px; }
   .topbar-right { gap: 9px; }
   .language { font-size: 10px; gap: 4px; padding: 5px 9px; }
   .top-user { display: none; }
@@ -2643,7 +2643,7 @@ td small {
   .stat-copy span { font-size: 8px; }
   .stat-copy small { font-size: 7px; }
   .section-title { align-items: flex-start; }
-  .section-title .btn { font-size: 9px; padding: 9px; }
+  .section-title .btn { font-size: 12px; padding: 9px; }
   .section-title h2 { font-size: 19px; }
   .section-title p { font-size: 10px; line-height: 1.5; }
   .explore-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
@@ -2653,13 +2653,13 @@ td small {
   .explore-body h3 { font-size: 11px; }
   .explore-body p { font-size: 8px; line-height: 1.4; }
   .explore-meta { font-size: 8px; gap: 5px; flex-wrap: wrap; }
-  .explore-body .btn { font-size: 9px; padding: 8px; }
+  .explore-body .btn { font-size: 12px; padding: 8px; }
   .explore-banner { padding: 18px; }
   .explore-banner h2 { font-size: 24px; }
   .explore-emoji { font-size: 65px; margin: 0; }
   .partner-grid { grid-template-columns: 1fr; }
   .fare-row { grid-template-columns: 1fr 115px 55px; gap: 7px; }
-  .fare-row b { font-size: 9px; }
+  .fare-row b { font-size: 12px; }
   .fare-row > div > span { font-size: 8px; }
   .fare-row .pill { font-size: 8px; }
   .inline-fields { flex-direction: column; }
