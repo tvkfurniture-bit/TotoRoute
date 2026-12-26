@@ -10,8 +10,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          icons: ['lucide-react', 'qrcode.react']
+          vendor: ['react', 'react-dom'],
+          icons: ['lucide-react']
         }
       }
     }
