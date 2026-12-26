@@ -8,6 +8,7 @@ import {
   DriverProfile,
   EnrichedBookingItem,
   FareEstimate,
+  MatchedDriverPreview,
   PackageItem,
   PartnerPortalData,
   PublicBootstrapData,
@@ -288,7 +289,11 @@ export const api = {
 
   // --- Passenger & Partner ---
   createBooking(payload: Record<string, unknown>) {
-    return callApi<{ booking: BookingRecord; whatsappShareLink: string }>('createBooking', payload);
+    return callApi<{
+      booking: BookingRecord;
+      matched_driver: MatchedDriverPreview | null;
+      whatsappShareLink: string;
+    }>('createBooking', payload);
   },
 
   getMyBookings() {
