@@ -90,11 +90,11 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
       const res = await api.getMyBookings();
       setBookings(res.bookings || []);
     } catch (err) {
-      setBookingsError(err instanceof Error ? err.message : 'Unable to load bookings.');
+      setBookingsError(err instanceof Error ? err.message : (lang === 'bn' ? 'বুকিং লোড করতে সমস্যা হয়েছে।' : 'Unable to load bookings.'));
     } finally {
       setLoadingBookings(false);
     }
-  }, [user]);
+  }, [user, lang]);
 
   const loadTickets = useCallback(async () => {
     if (!user) return;
@@ -123,7 +123,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
         status: 'CANCELLED',
         reason: 'Cancelled by passenger'
       });
-      notify('info', 'Booking cancelled.');
+      notify('info', lang === 'bn' ? 'রাইড বাতিল করা হয়েছে।' : 'Booking cancelled.');
       setCancelTargetId(null);
       await loadBookings();
     } catch (err) {
@@ -150,7 +150,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
         feedback_tags: selectedTags,
         comment: reviewComment
       });
-      notify('success', 'Thank you! Your verified trip rating has been published.');
+      notify('success', lang === 'bn' ? 'ধন্যবাদ! আপনার রেটিং সফলভাবে প্রকাশিত হয়েছে।' : 'Thank you! Your verified trip rating has been published.');
       setReviewItem(null);
       setReviewComment('');
       await loadBookings();
@@ -167,7 +167,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
     try {
       await api.updateProfile({ full_name: profileName, phone: profilePhone });
       await refreshMe();
-      notify('success', 'Profile updated.');
+      notify('success', lang === 'bn' ? 'প্রোফাইল আপডেট হয়েছে।' : 'Profile updated.');
     } catch (err) {
       notify('error', err instanceof Error ? err.message : 'Update failed.');
     } finally {
@@ -187,7 +187,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
         subject: ticketSubject,
         message: ticketMsg
       });
-      notify('success', 'Support ticket created. Our team will respond shortly.');
+      notify('success', lang === 'bn' ? 'টিকিট জমা নেওয়া হয়েছে।' : 'Support ticket created.');
       setTicketSubject('');
       setTicketMsg('');
       setTicketBookingId('');
@@ -208,7 +208,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
     const url = buildReferralUrl();
     try {
       await navigator.clipboard.writeText(url);
-      notify('success', 'Referral link copied!');
+      notify('success', lang === 'bn' ? 'রেফারেল লিংক কপি হয়েছে!' : 'Referral link copied!');
     } catch {
       notify('info', url);
     }
@@ -216,7 +216,9 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
 
   const handleShareReferralWhatsApp = () => {
     const url = buildReferralUrl();
-    const msg = `Book reliable electric totos in Purbasthali, Chupi & Kalna with RickshawRoute™ using my invite link: ${url}`;
+    const msg = lang === 'bn'
+      ? `পূর্বস্থলী, চুপি ও কালনায় নিশ্চিত ই-টোটো বুকিংয়ের জন্য RickshawRoute™ ব্যবহার করুন: ${url}`
+      : `Book reliable electric totos in Purbasthali, Chupi & Kalna with RickshawRoute™ using my invite link: ${url}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -233,7 +235,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-      {/* Tab Switcher */}
+      {/* Top Tab Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-sm">
           <button
@@ -252,23 +254,24 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
               tab === 'profile' ? 'bg-forest-700 text-white' : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
-            {t('navProfile')} & Support
+            {t('navProfile')} & {lang === 'bn' ? 'সহায়তা' : 'Support'}
           </button>
         </div>
 
         {tab === 'bookings' && (
           <div className="flex items-center gap-2">
             <Button size="sm" variant="outline" onClick={loadBookings} disabled={loadingBookings}>
-              <RefreshCw className={`h-4 w-4 ${loadingBookings ? 'animate-spin' : ''}`} /> Refresh
+              <RefreshCw className={`h-4 w-4 ${loadingBookings ? 'animate-spin' : ''}`} />
+              <span>{lang === 'bn' ? 'রিফ্রেশ' : 'Refresh'}</span>
             </Button>
             <Button size="sm" variant="primary" onClick={() => navigate('/')}>
-              + Book Toto
+              {lang === 'bn' ? '+ নতুন রাইড' : '+ Book Toto'}
             </Button>
           </div>
         )}
       </div>
 
-      {/* TAB 1: BOOKINGS (SCREENS 4 & 5 + HISTORY) */}
+      {/* TAB 1: BOOKINGS (SCREEN 4 & 5 + HISTORY) */}
       {tab === 'bookings' && (
         <div className="space-y-6">
           {bookingsError && <ErrorBanner message={bookingsError} onRetry={loadBookings} />}
@@ -282,7 +285,11 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
             <EmptyState
               icon={<Car className="h-6 w-6" />}
               title={t('noBookingsYet')}
-              description="Ready for a station pickup, local market ride, or Chupi sightseeing trip? Book a verified toto in under 30 seconds."
+              description={
+                lang === 'bn'
+                  ? 'স্টেশন পিকআপ বা চুপি ভ্রমণের জন্য ৩০ সেকেন্ডের মধ্যে যাচাইকৃত টোটো বুক করুন।'
+                  : 'Ready for a station pickup, local market ride, or Chupi sightseeing trip? Book a verified toto in under 30 seconds.'
+              }
               action={
                 <Button onClick={() => navigate('/')}>
                   {t('bookAToto')}
@@ -291,7 +298,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
             />
           ) : (
             <>
-              {/* Active Rides (Screen 4) */}
+              {/* Active Rides (Screen 4: Milestone Journey Status Tracker) */}
               {activeBookings.length > 0 && (
                 <div className="space-y-4">
                   <h2 className="text-lg font-extrabold text-charcoal">
@@ -302,11 +309,12 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <span className="text-xs font-bold text-slate-500">{t('bookingId')}</span>
-                          <p className="font-extrabold text-forest-700 text-base">{booking.booking_id}</p>
+                          <p className="font-extrabold text-forest-700 text-base font-mono">{booking.booking_id}</p>
                         </div>
                         <StatusBadge status={booking.status} />
                       </div>
 
+                      {/* Screen 4 Honest 5-step landmark milestone visualizer */}
                       <HonestLandmarkRouteCard
                         pickup={booking.pickup_location}
                         drop={booking.drop_location}
@@ -314,13 +322,16 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                         lang={lang}
                       />
 
+                      {/* Driver Contact & Identity Card */}
                       {driver ? (
                         <div className="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                          <div>
-                            <p className="text-xs font-semibold text-slate-500">Assigned Driver</p>
+                          <div className="space-y-0.5">
+                            <span className="text-[11px] font-bold uppercase text-slate-500">
+                              {t('assignedDriver')}
+                            </span>
                             <p className="text-base font-extrabold text-charcoal">{driver.full_name}</p>
                             <p className="text-xs text-slate-600">
-                              Toto: <strong>{driver.toto_reg_no}</strong> • {driver.seating_capacity} Seats
+                              {t('vehicleRegNo')}: <strong>{driver.toto_reg_no}</strong> • {driver.seating_capacity} {t('seatsCapacity')}
                               {driver.rating_avg > 0 ? ` • ★ ${driver.rating_avg}` : ''}
                             </p>
                           </div>
@@ -328,7 +339,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                             {driver.phone && (
                               <a
                                 href={`tel:+91${driver.phone}`}
-                                className="min-h-[44px] px-4 py-2 rounded-xl bg-forest-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                                className="min-h-[44px] px-4 py-2 rounded-xl bg-forest-700 text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-forest-800"
                               >
                                 <Phone className="h-4 w-4" /> {t('callDriver')}
                               </a>
@@ -338,9 +349,9 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                                 href={driver.whatsapp_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="min-h-[44px] px-4 py-2 rounded-xl bg-mint text-forest-800 border border-forest-200 text-xs font-bold inline-flex items-center gap-1.5"
+                                className="min-h-[44px] px-4 py-2 rounded-xl bg-mint text-forest-800 border border-forest-200 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-forest-200"
                               >
-                                <MessageCircle className="h-4 w-4" /> WhatsApp
+                                <MessageCircle className="h-4 w-4" /> {t('whatsappDriver')}
                               </a>
                             )}
                           </div>
@@ -348,8 +359,8 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                       ) : (
                         <p className="text-xs text-slate-600 bg-ivory rounded-xl p-3">
                           {booking.status === 'OFFERED'
-                            ? 'Offer sent to a verified nearby driver. Confirmation details appear here once accepted.'
-                            : 'Queued in our local dispatch console. You will receive email & in-app confirmation shortly.'}
+                            ? t('awaitingDriverAcceptance')
+                            : t('inPriorityQueueNotice')}
                         </p>
                       )}
 
@@ -372,7 +383,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                             variant="outline"
                             onClick={() => setCancelTargetId(booking.booking_id)}
                           >
-                            Cancel Ride
+                            {lang === 'bn' ? 'রাইড বাতিল করুন' : 'Cancel Ride'}
                           </Button>
                         )}
                       </div>
@@ -381,7 +392,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                 </div>
               )}
 
-              {/* Past / Completed Rides (Screen 5 Trigger) */}
+              {/* Past / Completed Rides (Screen 5 Triggers) */}
               {pastBookings.length > 0 && (
                 <div className="space-y-3">
                   <h2 className="text-lg font-extrabold text-charcoal">
@@ -393,7 +404,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                       <Card key={booking.booking_id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-xs font-bold text-forest-700">{booking.booking_id}</span>
+                            <span className="text-xs font-bold text-forest-700 font-mono">{booking.booking_id}</span>
                             <StatusBadge status={booking.status} />
                           </div>
                           <p className="text-sm font-bold text-charcoal">
@@ -401,7 +412,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                           </p>
                           <p className="text-xs text-slate-500">
                             {new Date(booking.pickup_datetime).toLocaleString()} • ₹{booking.fare_inr}
-                            {driver ? ` • Driver: ${driver.full_name}` : ''}
+                            {driver ? ` • ${t('assignedDriver')}: ${driver.full_name}` : ''}
                           </p>
                         </div>
 
@@ -421,7 +432,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                           )}
                           {has_review && (
                             <Badge tone="success">
-                              <CheckCircle2 className="h-3.5 w-3.5" /> Reviewed
+                              <CheckCircle2 className="h-3.5 w-3.5" /> {lang === 'bn' ? 'রেটিং সম্পন্ন' : 'Reviewed'}
                             </Badge>
                           )}
                         </div>
@@ -442,92 +453,94 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
         </div>
       )}
 
-      {/* TAB 2: PROFILE, REFERRAL, NOTIFICATIONS & SUPPORT */}
+      {/* TAB 2: PROFILE, REFERRAL & SUPPORT */}
       {tab === 'profile' && user && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-6">
-            {/* Account Profile Card */}
             <Card className="p-5 sm:p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-extrabold text-charcoal flex items-center gap-2">
-                  <UserIcon className="h-5 w-5 text-forest-700" /> Account Details
+                  <UserIcon className="h-5 w-5 text-forest-700" /> {lang === 'bn' ? 'অ্যাকাউন্ট বিবরণ' : 'Account Details'}
                 </h2>
                 <Badge tone="mint">{user.role}</Badge>
               </div>
               <form onSubmit={handleSaveProfile} className="space-y-4">
                 <Input
-                  label="Full Name"
+                  label={t('fullNameLabel')}
                   value={profileName}
                   onChange={(e) => setProfileName(e.target.value)}
                   required
                 />
                 <Input
-                  label="Mobile Number"
+                  label={t('mobileLabel')}
                   value={profilePhone}
                   onChange={(e) => setProfilePhone(e.target.value)}
                   required
                 />
-                <Input label="Email Address" value={user.email} disabled />
+                <Input label={t('emailLabel')} value={user.email} disabled />
                 <div className="flex flex-wrap gap-3">
                   <Button type="submit" loading={savingProfile}>
-                    Save Changes
+                    {lang === 'bn' ? 'সংরক্ষণ করুন' : 'Save Changes'}
                   </Button>
                   <Button type="button" variant="outline" onClick={() => signOut()}>
-                    <LogOut className="h-4 w-4" /> Sign Out
+                    <LogOut className="h-4 w-4" /> {lang === 'bn' ? 'সাইন আউট' : 'Sign Out'}
                   </Button>
                 </div>
               </form>
             </Card>
 
-            {/* Support Ticket Form */}
             <Card className="p-5 sm:p-6">
               <h2 className="text-lg font-extrabold text-charcoal flex items-center gap-2 mb-4">
-                <HelpCircle className="h-5 w-5 text-forest-700" /> Ride Support & Lost Items
+                <HelpCircle className="h-5 w-5 text-forest-700" /> {lang === 'bn' ? 'রাইড সহায়তা ও হারানো জিনিসপত্র' : 'Ride Support & Lost Items'}
               </h2>
               <form onSubmit={handleCreateTicket} className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <Select
-                    label="Category"
+                    label={lang === 'bn' ? 'বিভাগ' : 'Category'}
                     value={ticketCategory}
                     onChange={(e) => setTicketCategory(e.target.value)}
                   >
-                    <option value="SUPPORT_RIDE">Ride / Fare Support</option>
-                    <option value="LOST_ITEM">Lost Item in Toto</option>
-                    <option value="GENERAL">General Question</option>
+                    <option value="SUPPORT_RIDE">{lang === 'bn' ? 'রাইড / ভাড়া সংক্রান্ত' : 'Ride / Fare Support'}</option>
+                    <option value="LOST_ITEM">{lang === 'bn' ? 'টোটোতে হারানো সামগ্রী' : 'Lost Item in Toto'}</option>
+                    <option value="GENERAL">{lang === 'bn' ? 'সাধারণ প্রশ্ন' : 'General Question'}</option>
                   </Select>
                   <Input
-                    label="Booking ID (Optional)"
+                    label={lang === 'bn' ? 'বুকিং আইডি (ঐচ্ছিক)' : 'Booking ID (Optional)'}
                     placeholder="RR-..."
                     value={ticketBookingId}
                     onChange={(e) => setTicketBookingId(e.target.value)}
                   />
                 </div>
                 <Input
-                  label="Subject"
-                  placeholder="Brief summary"
+                  label={lang === 'bn' ? 'বিষয়' : 'Subject'}
+                  placeholder={lang === 'bn' ? 'সংক্ষেপে লিখুন' : 'Brief summary'}
                   value={ticketSubject}
                   onChange={(e) => setTicketSubject(e.target.value)}
                   required
                 />
                 <div>
-                  <label className="block text-sm font-semibold text-charcoal mb-1.5">Message</label>
+                  <label className="block text-sm font-semibold text-charcoal mb-1.5">
+                    {lang === 'bn' ? 'বিস্তারিত বার্তা' : 'Message'}
+                  </label>
                   <textarea
                     rows={3}
                     value={ticketMsg}
                     onChange={(e) => setTicketMsg(e.target.value)}
-                    placeholder="Describe your issue..."
+                    placeholder={lang === 'bn' ? 'আপনার সমস্যার বিবরণ দিন...' : 'Describe your issue...'}
                     className="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700/20 focus:border-forest-700"
                     required
                   />
                 </div>
                 <Button type="submit" loading={submittingTicket}>
-                  Submit Support Ticket
+                  {lang === 'bn' ? 'টিকিট জমা দিন' : 'Submit Support Ticket'}
                 </Button>
               </form>
 
               {tickets.length > 0 && (
                 <div className="mt-5 pt-4 border-t border-slate-100 space-y-2">
-                  <p className="text-xs font-bold text-slate-500 uppercase">Your Recent Tickets</p>
+                  <p className="text-xs font-bold text-slate-500 uppercase">
+                    {lang === 'bn' ? 'আপনার সাম্প্রতিক টিকিট' : 'Your Recent Tickets'}
+                  </p>
                   {tickets.map((tkt) => (
                     <div key={tkt.ticket_id} className="rounded-xl bg-ivory p-3 text-xs flex justify-between gap-2">
                       <div>
@@ -543,21 +556,22 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            {/* Referral Sharing Card */}
             <Card className="p-5 bg-mint/55 border-forest-200 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="font-extrabold text-forest-800 flex items-center gap-2">
-                  <Share2 className="h-4 w-4" /> Invite Friends & Tourists
+                  <Share2 className="h-4 w-4" /> {lang === 'bn' ? 'বন্ধু ও পর্যটকদের আমন্ত্রণ জানান' : 'Invite Friends & Tourists'}
                 </h3>
-                <Badge tone="forest">{referralsCount} Invited</Badge>
+                <Badge tone="forest">{referralsCount} {lang === 'bn' ? 'জন আমন্ত্রিত' : 'Invited'}</Badge>
               </div>
               <p className="text-xs text-slate-700">
-                Share your personal RickshawRoute™ link with friends or visitors arriving at Purbasthali Station.
+                {lang === 'bn'
+                  ? 'পূর্বস্থলী স্টেশনে আসা পর্যটক ও পরিচিতদের সাথে আপনার রেফারেল লিংক শেয়ার করুন।'
+                  : 'Share your personal RickshawRoute™ link with friends or visitors arriving at Purbasthali Station.'}
               </p>
               <div className="rounded-xl bg-white border border-forest-200 px-3 py-2 text-xs font-mono text-forest-800 flex items-center justify-between">
                 <span>Code: <strong>{user.referral_code}</strong></span>
                 <button type="button" onClick={handleCopyReferral} className="text-forest-700 font-bold hover:underline inline-flex items-center gap-1">
-                  <Copy className="h-3.5 w-3.5" /> Copy
+                  <Copy className="h-3.5 w-3.5" /> {t('copyLink')}
                 </button>
               </div>
               <Button size="sm" variant="primary" fullWidth onClick={handleShareReferralWhatsApp}>
@@ -565,13 +579,14 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
               </Button>
             </Card>
 
-            {/* Notifications Feed */}
             <Card className="p-5 space-y-3">
               <h3 className="font-extrabold text-charcoal flex items-center gap-2">
-                <Bell className="h-4 w-4 text-forest-700" /> Notifications
+                <Bell className="h-4 w-4 text-forest-700" /> {lang === 'bn' ? 'বিজ্ঞপ্তি' : 'Notifications'}
               </h3>
               {notifications.length === 0 ? (
-                <p className="text-xs text-slate-500">All caught up — no unread notifications.</p>
+                <p className="text-xs text-slate-500">
+                  {lang === 'bn' ? 'কোনো নতুন বিজ্ঞপ্তি নেই।' : 'All caught up — no unread notifications.'}
+                </p>
               ) : (
                 <div className="space-y-2">
                   {notifications.map((n) => (
@@ -597,7 +612,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                           }}
                           className="text-slate-500 hover:text-charcoal font-semibold"
                         >
-                          Mark read
+                          {lang === 'bn' ? 'পড়া হয়েছে' : 'Mark read'}
                         </button>
                       </div>
                     </div>
@@ -612,9 +627,13 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
       {/* Confirm Cancel Dialog */}
       <ConfirmDialog
         open={Boolean(cancelTargetId)}
-        title="Cancel Ride Request?"
-        message="Are you sure you want to cancel this toto booking? Drivers notified will be released."
-        confirmLabel="Yes, Cancel Ride"
+        title={lang === 'bn' ? 'রাইড অনুরোধ বাতিল করবেন?' : 'Cancel Ride Request?'}
+        message={
+          lang === 'bn'
+            ? 'আপনি কি নিশ্চিত যে এই টোটো বুকিং বাতিল করতে চান? চালককে মুক্ত করে দেওয়া হবে।'
+            : 'Are you sure you want to cancel this toto booking? Drivers notified will be released.'
+        }
+        confirmLabel={lang === 'bn' ? 'হ্যাঁ, বাতিল করুন' : 'Yes, Cancel Ride'}
         danger
         loading={cancelling}
         onConfirm={handleConfirmCancel}
@@ -631,7 +650,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
           <form onSubmit={handleSubmitReview} className="space-y-5 text-center">
             <div className="rounded-2xl bg-ivory p-4 text-left flex items-center justify-between">
               <div>
-                <p className="text-xs text-slate-500">Journey Completed • {t('cashOrUpi')}</p>
+                <p className="text-xs text-slate-500">{t('journeyCompletedReceipt')} • {t('cashOrUpi')}</p>
                 <p className="font-extrabold text-charcoal text-lg rr-tabular">
                   ₹{reviewItem.booking.fare_inr}
                 </p>
@@ -641,14 +660,16 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
 
             <div>
               <p className="text-sm font-bold text-charcoal mb-2">
-                How was your ride with {reviewItem.driver?.full_name}?
+                {lang === 'bn'
+                  ? `${reviewItem.driver?.full_name} এর সাথে যাত্রা কেমন ছিল?`
+                  : `How was your ride with ${reviewItem.driver?.full_name}?`}
               </p>
               <StarRatingInput value={ratingVal} onChange={setRatingVal} />
             </div>
 
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                What impressed you?
+                {t('whatImpressedYou')}
               </p>
               <FeedbackTagChips
                 options={FEEDBACK_TAGS}
@@ -661,7 +682,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
               rows={3}
               value={reviewComment}
               onChange={(e) => setReviewComment(e.target.value)}
-              placeholder="Share optional feedback about punctuality, route knowledge, or vehicle cleanliness..."
+              placeholder={t('shareExperience')}
               className="w-full rounded-xl border border-slate-300 p-3 text-sm text-left focus:outline-none focus:ring-2 focus:ring-forest-700/20 focus:border-forest-700"
             />
 
@@ -670,7 +691,7 @@ export const PassengerBookingsAndProfilePage: React.FC<{ initialTab?: 'bookings'
                 {t('bookAnotherRide')}
               </Button>
               <Button type="submit" variant="amber" loading={submittingReview}>
-                Submit Review
+                {t('submitReviewBtn')}
               </Button>
             </div>
           </form>
