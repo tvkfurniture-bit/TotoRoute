@@ -6,7 +6,7 @@ import {
   Home, Languages, LayoutDashboard, LifeBuoy, ListFilter, MapPin, Menu,
   MessageCircle, MoreHorizontal, Navigation, Phone, Plus, Route, Search,
   Settings, ShieldCheck, Star, TrendingUp, UserRound, Users, Wallet, X,
-  Zap, ClipboardList, MapPinned, CircleDollarSign, LogOut, Bike, CalendarClock, Lock
+  Zap, ClipboardList, MapPinned, CircleDollarSign, LogOut, Bike, CalendarClock
 } from "lucide-react";
 import { translate } from "./i18n/translations";
 
@@ -44,7 +44,7 @@ function Field({label, icon:Icon, value, onChange, placeholder, right, type="tex
   return <label className="field-wrap">
     {label && <span className="field-label">{label}</span>}
     <div className="field">
-      {Icon && <Icon size={18}/>}
+      {Icon && <Icon size={17}/>}
       <input type={type} value={value} onChange={e=>onChange?.(e.target.value)} placeholder={placeholder}/>
       {right}
     </div>
@@ -52,11 +52,11 @@ function Field({label, icon:Icon, value, onChange, placeholder, right, type="tex
 }
 function Stat({label,value,change,icon:Icon,accent="green"}) {
   return <div className="stat-card">
-    <div className={`stat-icon ${accent}`}><Icon size={20}/></div>
+    <div className={`stat-icon ${accent}`}><Icon size={19}/></div>
     <div className="stat-copy">
       <span>{label}</span>
       <strong>{value}</strong>
-      {change && <small><TrendingUp size={13}/> {change}</small>}
+      {change && <small><TrendingUp size={12}/> {change}</small>}
     </div>
   </div>;
 }
@@ -90,10 +90,10 @@ function Status({status, lang}) {
   return <Pill tone={tone}><span className="status-dot"/>{label}</Pill>;
 }
 
-function Topbar({user, onOpenAuth, language, setLanguage, notify, t}) {
+function Topbar({portal,language,setLanguage,notify,t}) {
   return <header className="topbar">
     <div className="brand">
-      <div className="brand-mark"><Route size={24}/></div>
+      <div className="brand-mark"><Route size={22}/></div>
       <div>
         <b>{t('brandName')}</b>
         <small>{t('brandTagline')}</small>
@@ -101,22 +101,16 @@ function Topbar({user, onOpenAuth, language, setLanguage, notify, t}) {
     </div>
     <div className="topbar-right">
       <button className="language" onClick={()=>setLanguage(language==="EN"?"বাংলা":"EN")} aria-label="Toggle language">
-        <Languages size={17}/>{language}<ChevronDown size={14}/>
+        <Languages size={16}/>{language}<ChevronDown size={13}/>
       </button>
-      <IconButton title="Notifications" onClick={notify}><Bell size={19}/></IconButton>
-      {user ? (
-        <div className="top-user">
-          <Avatar initials={user.role==="driver"?"SG":user.role==="admin"?"AD":"AN"}/>
-          <div>
-            <b>{user.name}</b>
-            <small>{user.role==="driver"?t('driverPartner'):user.role==="admin"?t('platformAdmin'):t('passengerAccount')}</small>
-          </div>
+      <IconButton title="Notifications" onClick={notify}><Bell size={18}/></IconButton>
+      <div className="top-user">
+        <Avatar initials={portal==="driver"?"SG":"AD"}/>
+        <div>
+          <b>{portal==="driver"?"Suman Ghosh":portal==="admin"?"Admin User":"Ananya Das"}</b>
+          <small>{portal==="driver"?t('driverPartner'):portal==="admin"?t('platformAdmin'):t('passengerAccount')}</small>
         </div>
-      ) : (
-        <button className="auth-btn" onClick={onOpenAuth}>
-          <UserRound size={16}/> {language==="বাংলা" ? "লগইন" : "Sign In"}
-        </button>
-      )}
+      </div>
     </div>
   </header>;
 }
@@ -159,7 +153,7 @@ function Sidebar({portal,active,setActive,mobileOpen,setMobileOpen,t}) {
         className={`side-link ${active===item.id?"active":""}`}
         onClick={()=>{setActive(item.id);setMobileOpen(false);}}
       >
-        <item.icon size={19}/>
+        <item.icon size={18}/>
         <span>{item.label}</span>
         {item.live && <i className="side-live"/>}
       </button>
@@ -174,40 +168,28 @@ function Sidebar({portal,active,setActive,mobileOpen,setMobileOpen,t}) {
         </button>
       </div>
       <button className="side-link muted" onClick={()=>setActive("Help & support")}>
-        <CircleHelp size={19}/>{t('helpAndSupport')}
+        <CircleHelp size={18}/>{t('helpAndSupport')}
       </button>
     </div>
   </aside>;
 }
 
-function MobileBottomNav({portal, active, setActive, t}) {
-  if (portal !== "passenger") return null;
-  const items = [
-    { id: "Home", label: t('navHome'), icon: Home },
-    { id: "My bookings", label: t('navMyBookings'), icon: CalendarDays },
-    { id: "Explore", label: t('navExplore'), icon: Compass },
-    { id: "Profile", label: t('navProfile'), icon: UserRound }
-  ];
-  return (
-    <nav className="bottom-nav" aria-label="Mobile navigation">
-      {items.map(item => (
-        <button
-          key={item.id}
-          className={`bottom-nav-item ${active === item.id ? "active" : ""}`}
-          onClick={() => setActive(item.id)}
-        >
-          <item.icon size={21}/>
-          <span>{item.label}</span>
-        </button>
-      ))}
-    </nav>
-  );
-}
-
-function AppShell({portal, active, setActive, children, user, onOpenAuth, language, setLanguage, notify, t}) {
+function AppShell({portal,setPortal,active,setActive,children,language,setLanguage,notify,t}) {
   const [mobileOpen,setMobileOpen]=useState(false);
   return <div className="app-shell">
-    <Topbar user={user} onOpenAuth={onOpenAuth} language={language} setLanguage={setLanguage} notify={notify} t={t}/>
+    <Topbar portal={portal} language={language} setLanguage={setLanguage} notify={notify} t={t}/>
+    <div className="portal-switch">
+      <span>{t('previewPortal')}</span>
+      {["passenger","driver","admin"].map(p=>(
+        <button
+          key={p}
+          className={portal===p?"selected":""}
+          onClick={()=>{setPortal(p);setActive(p==="passenger"?"Home":p==="driver"?"Dashboard":"Overview");}}
+        >
+          {p==="passenger"?t('portalPassenger'):p==="driver"?t('portalDriver'):t('portalAdmin')}
+        </button>
+      ))}
+    </div>
     <div className="workspace">
       <Sidebar portal={portal} active={active} setActive={setActive} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} t={t}/>
       <main className="main">
@@ -215,7 +197,6 @@ function AppShell({portal, active, setActive, children, user, onOpenAuth, langua
         {children}
       </main>
     </div>
-    <MobileBottomNav portal={portal} active={active} setActive={setActive} t={t}/>
   </div>;
 }
 
@@ -273,10 +254,10 @@ function PassengerHome({onBook,bookings,setActive,t,language}) {
         </div>
         <div className="booking-options">
           <button className={when==="now"?"option active":"option"} onClick={()=>setWhen("now")}>
-            <Zap size={16}/> {t('rideNow')}
+            <Zap size={15}/> {t('rideNow')}
           </button>
           <button className={when==="later"?"option active":"option"} onClick={()=>setWhen("later")}>
-            <CalendarClock size={16}/> {t('scheduleLater')}
+            <CalendarClock size={15}/> {t('scheduleLater')}
           </button>
         </div>
         <Button onClick={()=>{
@@ -284,10 +265,10 @@ function PassengerHome({onBook,bookings,setActive,t,language}) {
           if(!to.trim()) setTo(target);
           onBook({from, to:target, when});
         }}>
-          <Search size={18}/> {t('findAvailableTotos')} <ArrowRight size={16}/>
+          <Search size={17}/> {t('findAvailableTotos')} <ArrowRight size={16}/>
         </Button>
         <div className="secure-note">
-          <ShieldCheck size={15}/> {t('verifiedLocalDriversNote')}
+          <ShieldCheck size={14}/> {t('verifiedLocalDriversNote')}
         </div>
       </div>
 
@@ -334,7 +315,7 @@ function PassengerHome({onBook,bookings,setActive,t,language}) {
             <span>{d.sub}</span>
             <small>{t('fromFare')} {money(d.fare)} · {d.time}</small>
           </div>
-          <ChevronRight size={18}/>
+          <ChevronRight size={17}/>
         </button>
       ))}
     </div>
@@ -347,7 +328,7 @@ function PassengerHome({onBook,bookings,setActive,t,language}) {
         />
         {bookings.slice(0,2).map(b=>(
           <div className="recent-row" key={b.id}>
-            <div className="recent-icon"><CarFront size={19}/></div>
+            <div className="recent-icon"><CarFront size={18}/></div>
             <div className="recent-main">
               <b>{b.to}</b>
               <span>{b.id} · {b.time}</span>
@@ -365,8 +346,8 @@ function PassengerHome({onBook,bookings,setActive,t,language}) {
         <h3>{t('localKnowledgeTitle')}</h3>
         <p>{t('localKnowledgeDesc')}</p>
         <div className="trust-foot">
-          <span><BadgeCheck size={15}/> {t('verifiedPartnersBadge')}</span>
-          <span><Star size={15}/> {t('communityRatedBadge')}</span>
+          <span><BadgeCheck size={14}/> {t('verifiedPartnersBadge')}</span>
+          <span><Star size={14}/> {t('communityRatedBadge')}</span>
         </div>
       </div>
     </div>
@@ -480,11 +461,11 @@ function ExplorePage({onBook,t,language}) {
             <h3>{d.name}</h3>
             <p>{d.sub}</p>
             <div className="explore-meta">
-              <span><Clock3 size={15}/>{d.time}</span>
+              <span><Clock3 size={14}/>{d.time}</span>
               <b>{t('fromFare')} {money(d.fare)}</b>
             </div>
             <Button variant="outline" onClick={()=>onBook({from:language==="বাংলা"?"আমার বর্তমান অবস্থান":"My current location",to:d.name,when:"now"})}>
-              {t('bookAToto')} <ArrowRight size={15}/>
+              {t('bookAToto')} <ArrowRight size={14}/>
             </Button>
           </div>
         </div>
@@ -493,7 +474,7 @@ function ExplorePage({onBook,t,language}) {
   </div>;
 }
 
-function ProfilePage({portal, user, onLogout, t}) {
+function ProfilePage({portal,t}) {
   const rows = [
     [t('personalInfoTitle'), t('personalInfoSub'), UserRound],
     [t('langAccessibilityTitle'), t('langAccessibilitySub'), Languages],
@@ -506,24 +487,21 @@ function ProfilePage({portal, user, onLogout, t}) {
     <SectionTitle eyebrow={t('accountSettingsEyebrow')} title={t('yourProfileTitle')} sub={t('manageDetailsSub')}/>
     <div className="profile-layout">
       <div className="panel profile-card">
-        <Avatar initials={user?.role==="driver"?"SG":user?.role==="admin"?"AD":"AN"} size="xl"/>
-        <h3>{user?.name || "Ananya Das"}</h3>
-        <p>{user?.role==="driver"?t('driverPartner'):user?.role==="admin"?t('platformAdmin'):t('passengerAccount')}</p>
-        <Pill tone="green"><BadgeCheck size={13}/> {t('verifiedProfileBadge')}</Pill>
+        <Avatar initials={portal==="driver"?"SG":"AD"} size="xl"/>
+        <h3>{portal==="driver"?"Suman Ghosh":"Ananya Das"}</h3>
+        <p>{portal==="driver"?t('driverPartner'):t('passengerAccount')}</p>
+        <Pill tone="green"><BadgeCheck size={12}/> {t('verifiedProfileBadge')}</Pill>
         <Button variant="outline" onClick={()=>alert("Profile editing ready.")}>{t('editProfileBtn')}</Button>
-        <Button variant="danger" style={{background:"#b91c1c", borderColor:"#991b1b", marginTop:"6px"}} onClick={onLogout}>
-          <LogOut size={16}/> {user?.role==="driver" ? "Switch to Passenger / Sign Out" : "Sign Out"}
-        </Button>
       </div>
       <div className="panel settings-list">
         {rows.map(([tTitle,sSub,Icon])=>(
           <button className="setting-row" key={tTitle} onClick={()=>alert(tTitle)}>
-            <div className="setting-icon"><Icon size={19}/></div>
+            <div className="setting-icon"><Icon size={18}/></div>
             <div>
               <b>{tTitle}</b>
               <span>{sSub}</span>
             </div>
-            <ChevronRight size={18}/>
+            <ChevronRight size={17}/>
           </button>
         ))}
       </div>
@@ -531,10 +509,10 @@ function ProfilePage({portal, user, onLogout, t}) {
   </div>;
 }
 
-function PassengerPortal({active,setActive,bookings,onBook,user,onLogout,t,language}) {
+function PassengerPortal({active,setActive,bookings,onBook,t,language}) {
   if(active==="My bookings")return <PassengerBookings bookings={bookings} t={t} language={language}/>;
   if(active==="Explore")return <ExplorePage onBook={onBook} t={t} language={language}/>;
-  if(active==="Profile")return <ProfilePage portal="passenger" user={user} onLogout={onLogout} t={t}/>;
+  if(active==="Profile")return <ProfilePage portal="passenger" t={t}/>;
   return <PassengerHome onBook={onBook} bookings={bookings} setActive={setActive} t={t} language={language}/>;
 }
 
@@ -605,14 +583,14 @@ function DriverDashboard({bookings,t,language}) {
                 </div>
                 <div className="request-actions">
                   <Button variant="outline" onClick={()=>setRequests(rs=>rs.filter(x=>x.id!==r.id))}>{t('declineBtn')}</Button>
-                  <Button onClick={()=>accept(r)}><Check size={16}/> {t('acceptBtn')}</Button>
+                  <Button onClick={()=>accept(r)}><Check size={15}/> {t('acceptBtn')}</Button>
                 </div>
               </div>
             </div>
           ))
         ) : (
           <div className="empty-state">
-            <CarFront size={30}/>
+            <CarFront size={28}/>
             <b>{t('driverOfflineTitle')}</b>
             <span>{t('driverOfflineDesc')}</span>
           </div>
@@ -648,7 +626,7 @@ function DriverDashboard({bookings,t,language}) {
           </div>
         </div>
         <div className="tip-card">
-          <Zap size={18}/>
+          <Zap size={17}/>
           <div>
             <b>{t('driverTipTitle')}</b>
             <p>{t('driverTipDesc')}</p>
@@ -661,7 +639,7 @@ function DriverDashboard({bookings,t,language}) {
       <SectionTitle title={t('recentTripsTitle')} action={<span className="text-muted">{t('todayLabel')}</span>}/>
       {bookings.slice(0,3).map(b=>(
         <div className="recent-row" key={b.id}>
-          <div className="recent-icon"><Route size={18}/></div>
+          <div className="recent-icon"><Route size={17}/></div>
           <div className="recent-main">
             <b>{b.from} → {b.to}</b>
             <span>{b.id} · {b.time}</span>
@@ -722,7 +700,7 @@ function DriverTrips({bookings,t,language}) {
   </div>;
 }
 
-function EarningsPage({t}) {
+function EarningsPage({t,language}) {
   const dayLabels = t('daysShort') || ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   return <div className="page">
     <SectionTitle
@@ -759,10 +737,10 @@ function EarningsPage({t}) {
   </div>;
 }
 
-function DriverPortal({active,bookings,user,onLogout,t,language}) {
+function DriverPortal({active,bookings,t,language}) {
   if(active==="Trips")return <DriverTrips bookings={bookings} t={t} language={language}/>;
-  if(active==="Earnings")return <EarningsPage t={t}/>;
-  if(active==="Profile")return <ProfilePage portal="driver" user={user} onLogout={onLogout} t={t}/>;
+  if(active==="Earnings")return <EarningsPage t={t} language={language}/>;
+  if(active==="Profile")return <ProfilePage portal="driver" t={t}/>;
   return <DriverDashboard bookings={bookings} t={t} language={language}/>;
 }
 
@@ -1379,61 +1357,6 @@ function BookingModal({booking,onClose,onConfirm,t}) {
   </div>;
 }
 
-function AuthModal({isOpen, onClose, onLogin, t, language}) {
-  const [role, setRole] = useState("passenger"); // "passenger" | "driver" | "admin"
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
-
-  if (!isOpen) return null;
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const demoName = name.trim() || (role==="driver" ? "Suman Ghosh" : role==="admin" ? "Platform Admin" : "Ananya Das");
-    onLogin({ role, name: demoName, email: email || "user@totoroute.in" });
-    onClose();
-  };
-
-  return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="booking-modal" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true">
-        <div className="modal-head">
-          <div>
-            <span className="eyebrow">{language==="বাংলা" ? "নিরাপদ সাইন ইন" : "SECURE SIGN IN"}</span>
-            <h2>{language==="বাংলা" ? "অ্যাকাউন্টে প্রবেশ করুন" : "Sign In to TotoRoute"}</h2>
-          </div>
-          <IconButton onClick={onClose} title="Close"><X size={18}/></IconButton>
-        </div>
-
-        <div className="filter-tabs" style={{marginBottom:"20px"}}>
-          <button className={role==="passenger"?"active":""} onClick={()=>setRole("passenger")}>
-            {language==="বাংলা" ? "যাত্রী (Passenger)" : "Passenger"}
-          </button>
-          <button className={role==="driver"?"active":""} onClick={()=>setRole("driver")}>
-            {language==="বাংলা" ? "চালক (Driver)" : "Driver Partner"}
-          </button>
-          <button className={role==="admin"?"active":""} onClick={()=>setRole("admin")}>
-            {language==="বাংলা" ? "অ্যাডমিন (Admin)" : "Operations Admin"}
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit} style={{display:"grid", gap:"14px"}}>
-          <Field label={language==="বাংলা" ? "নাম (ঐচ্ছিক)" : "Your Name (Optional)"} value={name} onChange={setName} placeholder={role==="driver"?"Suman Ghosh":role==="admin"?"Admin User":"Ananya Das"}/>
-          <Field label={language==="বাংলা" ? "ইমেইল বা মোবাইল নম্বর" : "Email or Mobile Number"} value={email} onChange={setEmail} placeholder="user@totoroute.in" type="text"/>
-          <Field label={language==="বাংলা" ? "পাসওয়ার্ড" : "Password"} value={password} onChange={setPassword} placeholder="••••••••" type="password"/>
-          <Button block type="submit">
-            <Lock size={16}/> {language==="বাংলা" ? "সাইন ইন করুন" : "Sign In"} <ArrowRight size={16}/>
-          </Button>
-        </form>
-
-        <p className="modal-terms" style={{marginTop:"16px"}}>
-          <ShieldCheck size={13}/> {language==="বাংলা" ? "আপনার ডেটা সম্পূর্ণ সুরক্ষিত এবং এনক্রিপ্ট করা।" : "Your data is secured with encrypted hashing."}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function Toast({message,onClose}) {
   if(!message)return null;
   return <div className="toast" role="alert">
@@ -1444,12 +1367,11 @@ function Toast({message,onClose}) {
 }
 
 export default function App() {
-  const [user, setUser] = useState({ role: "passenger", name: "Ananya Das", email: "ananya@totoroute.in" });
+  const [portal,setPortal]=useState("passenger");
   const [active,setActive]=useState("Home");
   const [language,setLanguage]=useState("EN");
   const [bookings,setBookings]=useState(initialBookings);
   const [bookingRequest,setBookingRequest]=useState(null);
-  const [authOpen, setAuthOpen] = useState(false);
   const [toast,setToast]=useState("");
 
   const t = (key) => translate(language, key);
@@ -1459,20 +1381,9 @@ export default function App() {
     setTimeout(()=>setToast(""), 2600);
   };
 
-  const portal = user ? user.role : "passenger";
-
-  const handleLogin = (userData) => {
-    setUser(userData);
-    if (userData.role === "driver") setActive("Dashboard");
-    else if (userData.role === "admin") setActive("Overview");
-    else setActive("Home");
-    setToast(language==="বাংলা" ? `স্বাগতম, ${userData.name}!` : `Welcome back, ${userData.name}!`);
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    setAuthOpen(true);
-    setToast(language==="বাংলা" ? "সফলভাবে লগআউট হয়েছে।" : "Signed out successfully.");
+  const switchPortal = (p) => {
+    setPortal(p);
+    setActive(p==="passenger"?"Home":p==="driver"?"Dashboard":"Overview");
   };
 
   const startBooking = (b) => setBookingRequest(b);
@@ -1498,10 +1409,9 @@ export default function App() {
     <>
       <AppShell
         portal={portal}
+        setPortal={switchPortal}
         active={active}
         setActive={setActive}
-        user={user}
-        onOpenAuth={()=>setAuthOpen(true)}
         language={language}
         setLanguage={setLanguage}
         notify={notify}
@@ -1510,13 +1420,12 @@ export default function App() {
         {portal === "passenger" ? (
           <PassengerPortal active={active} setActive={setActive} bookings={bookings} onBook={startBooking} t={t} language={language}/>
         ) : portal === "driver" ? (
-          <DriverPortal active={active} bookings={bookings} user={user} onLogout={handleLogout} t={t} language={language}/>
+          <DriverPortal active={active} bookings={bookings} t={t} language={language}/>
         ) : (
           <AdminPortal active={active} bookings={bookings} t={t} language={language}/>
         )}
       </AppShell>
       <BookingModal booking={bookingRequest} onClose={()=>setBookingRequest(null)} onConfirm={confirmBooking} t={t}/>
-      <AuthModal isOpen={authOpen} onClose={()=>setAuthOpen(false)} onLogin={handleLogin} t={t} language={language}/>
       <Toast message={toast} onClose={()=>setToast("")}/>
     </>
   );
